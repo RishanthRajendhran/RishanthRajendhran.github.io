@@ -1,6 +1,7 @@
 export const publications = [
   {
     title: "Frontier models need only one text to unmask its human or AI author",
+    project: "Unmasking Authors",
     authors: ["Rishanth Rajendhran*", "Atrey Desai*", "Deniz Bölöni-Turgut*", "Ty Brassington*", "Minjoon Choi*", "Jenna Russell*", "Bradley Emi", "Hila Gonen", "Hal Daumé III", "John Wieting", "Marzena Karpinska", "Mohit Iyyer"],
     conf: "Preprint",
     id: "arXiv:2611.26216",
@@ -16,6 +17,8 @@ export const publications = [
     id: "arXiv:2610.06778",
     link: "https://arxiv.org/abs/2610.06778",
     github: "https://github.com/RishanthRajendhran/IdeaLens",
+    website: "https://ideadetector.ai",
+    hf: "https://huggingface.co/collections/rishanthrajendhran/idealens",
     date: "2026-10-6"
   },
   {
@@ -26,6 +29,8 @@ export const publications = [
     id: "arXiv:2606.04095",
     link: "https://arxiv.org/abs/2606.04095",
     github: "https://github.com/RishanthRajendhran/POLARIS",
+    website: "https://storyeval.com",
+    hf: "https://huggingface.co/collections/rishanthrajendhran/polaris",
     date: "2026-6-2"
   },
   {
@@ -45,6 +50,7 @@ export const publications = [
     id: "arXiv:2505.16973",
     link: "https://arxiv.org/abs/2505.16973",
     github: "https://github.com/RishanthRajendhran/VeriFastScore",
+    hf: "https://huggingface.co/collections/rishanthrajendhran/verifastscore",
     date: "2025-5-22"
   },
   {

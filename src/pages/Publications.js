@@ -35,6 +35,9 @@ export default function Publications() {
                   : [];
                 const featured = coverage.filter(m => m.featured);
                 const extraCount = coverage.length - featured.length;
+                const mediaSummary = featured.length > 0
+                  ? `${featured.map(m => m.outlet.replace(/\s*\(News\)$/i, '')).join(', ')}${extraCount > 0 ? ` + ${extraCount} more` : ''}`
+                  : coverage.map(m => m.outlet.replace(/\s*\(News\)$/i, '')).join(', ');
 
                 return (
                 <div className="publication-card" id={anchor} key={pub.id}>
@@ -72,23 +75,21 @@ export default function Publications() {
                     rel="noopener noreferrer"
                     >
                     Paper
-                    </a></strong> / <strong><a
-                    href={pub.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >
-                    Github
                     </a></strong>
+                    {pub.github && (
+                      <> / <strong><a href={pub.github} target="_blank" rel="noopener noreferrer">Github</a></strong></>
+                    )}
+                    {pub.website && (
+                      <> / <strong><a href={pub.website} target="_blank" rel="noopener noreferrer">Website</a></strong></>
+                    )}
+                    {pub.hf && (
+                      <> / <strong><a href={pub.hf} target="_blank" rel="noopener noreferrer">HuggingFace</a></strong></>
+                    )}
                 </p>
                 {coverage.length > 0 && (
                   <p className="pub-media">
                     <strong>Media:</strong>{' '}
-                    <Link to={`/media#${anchor}`}>
-                      {featured
-                        .map(m => m.outlet.replace(/\s*\(News\)$/i, ''))
-                        .join(', ')}
-                      {extraCount > 0 ? ` + ${extraCount} more` : ''}
-                    </Link>
+                    <Link to={`/media#${anchor}`}>{mediaSummary}</Link>
                   </p>
                 )}
                 </div>
