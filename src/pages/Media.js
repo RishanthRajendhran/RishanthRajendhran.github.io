@@ -1,26 +1,102 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { media } from '../data/media';
+import { publications } from '../data/publications';
+
+const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export default function Media() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const el = document.getElementById(hash.slice(1));
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [hash]);
+
+  const groups = media.reduce((acc, item) => {
+    const key = item.project || 'Other';
+    if (!acc[key]) acc[key] = [];
+    acc[key].push(item);
+    return acc;
+  }, {});
+
   return (
     <div className="container">
       <h2>Media</h2>
-      {media.map(m => (
-        <div className="section" key={m.title}>
-          <h3>
-            {m.link
-              ? <a href={m.link} target="_blank" rel="noopener noreferrer">{m.title}</a>
-              : m.title}
-          </h3>
-          <p>
-            {m.author}. <em>{m.outlet}</em>, {m.date}.
-            <br/>
-            <strong>{m.kind}</strong> · {m.project}
-          </p>
-          {m.audio && <audio controls preload="none" src={m.audio} style={{ width: '100%', maxWidth: 480 }}/>}
-          {m.audioNotice && <p style={{ fontSize: '0.8em', opacity: 0.75, marginTop: '0.25rem' }}>{m.audioNotice}</p>}
-        </div>
-      ))}
+      {Object.entries(groups).map(([project, items]) => {
+        const pub = publications.find(p => p.project === project);
+        const featured = items.filter(m => m.featured);
+        const additional = items.filter(m => !m.featured);
+        const anchor = slugify(project);
+
+        return (
+          <section className="media-group" id={anchor} key={project}>
+            <div className="media-group-header">
+              <h3>{project}</h3>
+              {pub && (
+                <Link to={`/publications#${anchor}`} className="media-paper-link">
+                  View paper →
+                </Link>
+              )}
+            </div>
+            {pub && <p className="media-paper-subtitle">{pub.title}</p>}
+
+            {featured.length > 0 && (
+              <div className="media-featured-list">
+                {featured.map(m => (
+                  <article className="media-card" key={`${m.outlet}-${m.title}`}>
+                    <div className="media-card-top">
+                      <span className="media-outlet">{m.outlet}</span>
+                      <span className="media-badge">{m.kind}</span>
+                      <span className="media-date">{m.date}</span>
+                    </div>
+                    <h4>
+                      {m.link ? (
+                        <a href={m.link} target="_blank" rel="noopener noreferrer">
+                          {m.title}
+                        </a>
+                      ) : (
+                        m.title
+                      )}
+                    </h4>
+                    {m.author && <p className="media-author">{m.author}</p>}
+                    {m.audio && (
+                      <audio controls preload="none" src={m.audio} className="media-audio" />
+                    )}
+                    {m.audioNotice && <p className="media-audio-notice">{m.audioNotice}</p>}
+                  </article>
+                ))}
+              </div>
+            )}
+
+            {additional.length > 0 && (
+              <>
+                <p className="media-more-label">Additional coverage</p>
+                <ul className="media-compact-list">
+                  {additional.map(m => (
+                    <li key={`${m.outlet}-${m.title}`}>
+                      <span className="media-compact-outlet">{m.outlet}</span>
+                      {' — '}
+                      {m.link ? (
+                        <a href={m.link} target="_blank" rel="noopener noreferrer">
+                          {m.title}
+                        </a>
+                      ) : (
+                        m.title
+                      )}
+                      <span className="media-compact-meta">
+                        {' '}
+                        ({[m.author, m.date].filter(Boolean).join(' · ')})
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </section>
+        );
+      })}
     </div>
   );
 }

@@ -1,15 +1,26 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { personal }     from '../data/personal';
 import { publications } from '../data/publications';
+import { media }        from '../data/media';
+
+const stripMark = name => name.replace(/\*+$/, '');
+const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export default function Publications() {
-  const stripMark = name => name.replace(/\*+$/, '');
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const el = document.getElementById(hash.slice(1));
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [hash]);
 
   return (
     <div className="container">
         <h2>Publications</h2>
         <div className="publications-grid">
-            {publications
+            {[...publications]
             .sort((a, b) => {
                 const d = new Date(b.date) - new Date(a.date);
                 if (d !== 0) return d;
@@ -17,8 +28,16 @@ export default function Publications() {
                 const bf = stripMark(b.authors[0]) === personal.name ? -1 : 1;
                 return af - bf;
             })
-            .map(pub => (
-                <div className="publication-card" key={pub.id}>
+            .map(pub => {
+                const anchor = pub.project ? slugify(pub.project) : undefined;
+                const coverage = pub.project
+                  ? media.filter(m => m.project === pub.project)
+                  : [];
+                const featured = coverage.filter(m => m.featured);
+                const extraCount = coverage.length - featured.length;
+
+                return (
+                <div className="publication-card" id={anchor} key={pub.id}>
                 <h3>
                     <a
                     href={pub.link}
@@ -61,8 +80,20 @@ export default function Publications() {
                     Github
                     </a></strong>
                 </p>
+                {coverage.length > 0 && (
+                  <p className="pub-media">
+                    <strong>Media:</strong>{' '}
+                    <Link to={`/media#${anchor}`}>
+                      {featured
+                        .map(m => m.outlet.replace(/\s*\(News\)$/i, ''))
+                        .join(', ')}
+                      {extraCount > 0 ? ` + ${extraCount} more` : ''}
+                    </Link>
+                  </p>
+                )}
                 </div>
-            ))}
+                );
+            })}
         </div>
     </div>
   );

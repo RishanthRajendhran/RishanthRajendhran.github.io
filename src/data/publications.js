@@ -10,6 +10,7 @@ export const publications = [
   },
   {
     title: "IdeaLens: Detecting AI Ideas in Long-form Writing",
+    project: "IdeaLens",
     authors: ["Rishanth Rajendhran", "Minjoon Choi", "Jenna Russel", "Ramya Namuduri", "Deniz Bölöni-Turgut", "Marzena Karpinska", "John Wieting", "Mohit Iyyer"],
     conf: "Preprint",
     id: "arXiv:2610.06778",
@@ -19,6 +20,7 @@ export const publications = [
   },
   {
     title: "POLARIS: Guiding Small Models to Write Long Stories",
+    project: "POLARIS",
     authors: ["Rishanth Rajendhran", "Jenna Russel", "Mohit Iyyer", "John Wieting"],
     conf: "EMNLP Main Conference 2026",
     id: "arXiv:2606.04095",
@@ -28,6 +30,7 @@ export const publications = [
   },
   {
     title: "StoryScope: Investigating idiosyncrasies in AI fiction",
+    project: "StoryScope",
     authors: ["Jenna Russel", "Rishanth Rajendhran", "Chau Minh Pham", "Mohit Iyyer", "John Wieting"],
     conf: "COLM 2026",
     id: "arXiv:2604.03136",
