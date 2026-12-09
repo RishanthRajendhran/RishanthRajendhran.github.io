@@ -1,5 +1,14 @@
 export const publications = [
   {
+    title: "Frontier models need only one text to unmask its human or AI author",
+    authors: ["Rishanth Rajendhran*", "Atrey Desai*", "Deniz Bölöni-Turgut*", "Ty Brassington*", "Minjoon Choi*", "Jenna Russell*", "Bradley Emi", "Hila Gonen", "Hal Daumé III", "John Wieting", "Marzena Karpinska", "Mohit Iyyer"],
+    conf: "Preprint",
+    id: "arXiv:2611.26216",
+    link: "https://arxiv.org/abs/2611.26216",
+    github: "https://github.com/denizbt/unmasking_authors",
+    date: "2026-11-19"
+  },
+  {
     title: "IdeaLens: Detecting AI Ideas in Long-form Writing",
     authors: ["Rishanth Rajendhran", "Minjoon Choi", "Jenna Russel", "Ramya Namuduri", "Deniz Bölöni-Turgut", "Marzena Karpinska", "John Wieting", "Mohit Iyyer"],
     conf: "Preprint",

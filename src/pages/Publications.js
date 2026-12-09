@@ -3,6 +3,8 @@ import { personal }     from '../data/personal';
 import { publications } from '../data/publications';
 
 export default function Publications() {
+  const stripMark = name => name.replace(/\*+$/, '');
+
   return (
     <div className="container">
         <h2>Publications</h2>
@@ -11,8 +13,8 @@ export default function Publications() {
             .sort((a, b) => {
                 const d = new Date(b.date) - new Date(a.date);
                 if (d !== 0) return d;
-                const af = a.authors[0] === personal.name ? -1 : 1;
-                const bf = b.authors[0] === personal.name ? -1 : 1;
+                const af = stripMark(a.authors[0]) === personal.name ? -1 : 1;
+                const bf = stripMark(b.authors[0]) === personal.name ? -1 : 1;
                 return af - bf;
             })
             .map(pub => (
@@ -29,13 +31,18 @@ export default function Publications() {
                 <p className="pub-authors">
                     {pub.authors.map((author, idx) => (
                     <span key={idx}>
-                        {author === personal.name
+                        {stripMark(author) === personal.name
                         ? <strong>{author}</strong>
                         : author}
                         {idx < pub.authors.length - 1 && ', '}
                     </span>
                     ))}
                 </p>
+                {pub.authors.some(a => a.endsWith('*')) && (
+                  <p className="pub-meta" style={{ fontSize: '0.85em', opacity: 0.75 }}>
+                    * Equal contribution
+                  </p>
+                )}
                 <p className="pub-meta">
                     {pub.conf} — {pub.id}
                 </p>
