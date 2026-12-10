@@ -15,9 +15,11 @@ export default function Media() {
   }, [hash]);
 
   const groups = media.reduce((acc, item) => {
-    const key = item.project || 'Other';
-    if (!acc[key]) acc[key] = [];
-    acc[key].push(item);
+    const keys = item.projects || (item.project ? [item.project] : ['Other']);
+    keys.forEach(key => {
+      if (!acc[key]) acc[key] = [];
+      acc[key].push(item);
+    });
     return acc;
   }, {});
 
@@ -60,7 +62,17 @@ export default function Media() {
                         m.title
                       )}
                     </h4>
-                    {m.author && <p className="media-author">{m.author}</p>}
+                    {(m.author || m.archiveLink) && (
+                      <p className="media-author">
+                        {m.author}
+                        {m.author && m.archiveLink && ' · '}
+                        {m.archiveLink && (
+                          <a href={m.archiveLink} target="_blank" rel="noopener noreferrer">
+                            no paywall
+                          </a>
+                        )}
+                      </p>
+                    )}
                     {m.audio && (
                       <audio controls preload="none" src={m.audio} className="media-audio" />
                     )}
@@ -87,7 +99,16 @@ export default function Media() {
                       )}
                       <span className="media-compact-meta">
                         {' '}
-                        ({[m.author, m.date].filter(Boolean).join(' · ')})
+                        ({[m.author, m.date].filter(Boolean).join(' · ')}
+                        {m.archiveLink && (
+                          <>
+                            {' · '}
+                            <a href={m.archiveLink} target="_blank" rel="noopener noreferrer">
+                              no paywall
+                            </a>
+                          </>
+                        )}
+                        )
                       </span>
                     </li>
                   ))}

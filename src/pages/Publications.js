@@ -31,7 +31,7 @@ export default function Publications() {
             .map(pub => {
                 const anchor = pub.project ? slugify(pub.project) : undefined;
                 const coverage = pub.project
-                  ? media.filter(m => m.project === pub.project)
+                  ? media.filter(m => (m.projects || (m.project ? [m.project] : [])).includes(pub.project))
                   : [];
                 const featured = coverage.filter(m => m.featured);
                 const extraCount = coverage.length - featured.length;

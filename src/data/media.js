@@ -1,5 +1,16 @@
 export const media = [
   {
+    outlet: "The Atlantic",
+    author: "Will Oremus",
+    title: "The Pangram Fight Is a Distraction",
+    link: "https://www.theatlantic.com/technology/2026/12/ai-idea-detector-pangram/689709/",
+    archiveLink: "https://archive.is/20261210140233/https://www.theatlantic.com/technology/2026/12/ai-idea-detector-pangram/689709/",
+    date: "10 Dec 2026",
+    projects: ["IdeaLens", "StoryScope"],
+    kind: "Coverage",
+    featured: true,
+  },
+  {
     outlet: "Nature (News)",
     author: "Elizabeth Gibney",
     title: "Is this idea from AI or humans? A detector claims it can tell.",
