@@ -43,7 +43,7 @@ export const media = [
     featured: true,
   },
   {
-    outlet: "UMIACS",
+    outlet: "University of Maryland (UMIACS)",
     author: "Melissa Brachfeld",
     title: "New AI Detector Looks for the Origins of a Document’s Ideas",
     link: "https://www.umiacs.umd.edu/news-events/news/new-ai-detector-looks-origins-documents-ideas",
