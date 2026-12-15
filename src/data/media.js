@@ -131,7 +131,7 @@ export const media = [
   },
   {
     outlet: "Primary",
-    author: "Primary News Team",
+    author: "Austin Livingston",
     title: "Small language models learn to write long stories without losing narrative coherence",
     link: "https://theprimary.com/ai-tech/2026-12-15/polaris-small-language-models-long-stories",
     date: "15 Dec 2026",
