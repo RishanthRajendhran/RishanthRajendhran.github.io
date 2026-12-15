@@ -1,3 +1,10 @@
+export const mediaProjectOrder = [
+  "IdeaLens",
+  "POLARIS",
+  "Unmasking Authors",
+  "StoryScope",
+];
+
 export const media = [
   {
     outlet: "BBC World Service",
@@ -121,6 +128,16 @@ export const media = [
     project: "IdeaLens",
     kind: "Coverage",
     featured: false,
+  },
+  {
+    outlet: "Primary",
+    author: "Primary News Team",
+    title: "Small language models learn to write long stories without losing narrative coherence",
+    link: "https://theprimary.com/ai-tech/2026-12-15/polaris-small-language-models-long-stories",
+    date: "15 Dec 2026",
+    project: "POLARIS",
+    kind: "Interview",
+    featured: true,
   },
   {
     outlet: "404 Media",

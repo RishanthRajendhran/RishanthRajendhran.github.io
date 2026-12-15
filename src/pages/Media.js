@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { media } from '../data/media';
+import { media, mediaProjectOrder } from '../data/media';
 import { publications } from '../data/publications';
 
 const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -23,10 +23,16 @@ export default function Media() {
     return acc;
   }, {});
 
+  const orderedGroups = Object.entries(groups).sort(([a], [b]) => {
+    const ia = mediaProjectOrder.indexOf(a);
+    const ib = mediaProjectOrder.indexOf(b);
+    return (ia === -1 ? Infinity : ia) - (ib === -1 ? Infinity : ib);
+  });
+
   return (
     <div className="container">
       <h2>Media</h2>
-      {Object.entries(groups).map(([project, items]) => {
+      {orderedGroups.map(([project, items]) => {
         const pub = publications.find(p => p.project === project);
         const featured = items.filter(m => m.featured);
         const additional = items.filter(m => !m.featured);
