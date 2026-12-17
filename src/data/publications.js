@@ -13,7 +13,7 @@ export const publications = [
     title: "IdeaLens: Detecting AI Ideas in Long-form Writing",
     project: "IdeaLens",
     authors: ["Rishanth Rajendhran", "Minjoon Choi", "Jenna Russel", "Ramya Namuduri", "Deniz Bölöni-Turgut", "Marzena Karpinska", "John Wieting", "Mohit Iyyer"],
-    conf: "Preprint",
+    conf: "ICLR 2027",
     id: "arXiv:2610.06778",
     link: "https://arxiv.org/abs/2610.06778",
     github: "https://github.com/RishanthRajendhran/IdeaLens",
